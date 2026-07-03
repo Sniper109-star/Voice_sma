@@ -151,29 +151,29 @@ export function AudioPlayer({ audioDataUri, onError }: Props) {
       <canvas
         ref={canvasRef}
         onClick={seek}
-        className="h-16 w-full cursor-pointer rounded-lg"
+        className="h-20 w-full cursor-pointer rounded-lg active:opacity-80 sm:h-16"
       />
       <div className="flex items-center gap-3">
         <button
           onClick={togglePlay}
-          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/10 text-neutral-100 transition hover:bg-white/20"
+          className="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 text-neutral-100 transition active:scale-95 hover:bg-white/20 sm:h-9 sm:w-9"
         >
           {isPlaying ? (
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+            <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current sm:h-4 sm:w-4" fill="currentColor">
               <rect x="6" y="4" width="4" height="16" rx="1" />
               <rect x="14" y="4" width="4" height="16" rx="1" />
             </svg>
           ) : (
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+            <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current sm:h-4 sm:w-4" fill="currentColor">
               <path d="M8 5v14l11-7z" />
             </svg>
           )}
         </button>
 
         <div className="flex flex-1 flex-col gap-1">
-          <div className="h-1 w-full cursor-pointer rounded-full bg-white/10" onClick={seek}>
+          <div className="h-2 w-full cursor-pointer rounded-full bg-white/10 active:bg-white/15" onClick={seek}>
             <div
-              className="h-1 rounded-full bg-sky-400 transition-all"
+              className="h-2 rounded-full bg-sky-400 transition-all"
               style={{ width: duration > 0 ? `${(currentTime / duration) * 100}%` : "0%" }}
             />
           </div>

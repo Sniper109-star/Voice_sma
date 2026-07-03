@@ -128,7 +128,7 @@ export function VoiceUpload({ file, onChange }: Props) {
       <div
         onDragOver={(e) => e.preventDefault()}
         onDrop={handleDrop}
-        className="relative rounded-xl border border-dashed border-white/20 bg-white/[0.03] p-5 text-center transition hover:border-white/40 hover:bg-white/[0.06]"
+        className="relative rounded-xl border border-dashed border-white/20 bg-white/[0.03] p-5 text-center transition active:border-white/40 active:bg-white/[0.06]"
       >
         <input
           type="file"
@@ -137,8 +137,8 @@ export function VoiceUpload({ file, onChange }: Props) {
           className="absolute inset-0 cursor-pointer opacity-0"
         />
         <div className="pointer-events-none">
-          <p className="text-xs font-medium text-neutral-300">
-            {file ? file.name : "Drop a voice sample here, or click to browse"}
+          <p className="text-sm font-medium text-neutral-300 sm:text-xs">
+            {file ? file.name : "Drop a voice sample here, or tap to browse"}
           </p>
           <p className="mt-1 text-[11px] text-neutral-500">
             WAV, MP3, OGG, WebM supported
@@ -149,14 +149,14 @@ export function VoiceUpload({ file, onChange }: Props) {
       <div className="flex items-center gap-3">
         <button
           onClick={onRecordClick}
-          className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg px-3 text-xs font-medium transition ${
+          className={`inline-flex h-12 w-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium transition active:scale-95 sm:h-9 sm:w-auto sm:px-3 sm:text-xs ${
             isRecording
               ? "bg-red-500/20 text-red-300 ring-1 ring-red-400/30"
-              : "bg-white/10 text-neutral-200 hover:bg-white/15"
+              : "bg-white/10 text-neutral-200 active:bg-white/15"
           }`}
         >
-          <span className={`h-2 w-2 rounded-full ${isRecording ? "animate-pulse bg-red-400" : "bg-neutral-400"}`} />
-          {isRecording ? "Stop Recording" : "Record Sample"}
+          <span className={`h-2.5 w-2.5 rounded-full sm:h-2 sm:w-2 ${isRecording ? "animate-pulse bg-red-400" : "bg-neutral-400"}`} />
+          <span className="sm:inline">{isRecording ? "Stop" : "Record"}</span>
         </button>
 
         {(file || audioUrl) && (
@@ -166,7 +166,7 @@ export function VoiceUpload({ file, onChange }: Props) {
               setWaveform([]);
               resetRecording();
             }}
-            className="inline-flex h-9 cursor-pointer items-center rounded-lg px-3 text-xs font-medium text-neutral-400 transition hover:text-neutral-200"
+            className="inline-flex h-12 min-w-[48px] cursor-pointer items-center justify-center rounded-xl px-4 text-sm font-medium text-neutral-400 transition active:scale-95 hover:text-neutral-200 sm:h-9 sm:px-3 sm:text-xs"
           >
             Clear
           </button>
@@ -179,7 +179,7 @@ export function VoiceUpload({ file, onChange }: Props) {
         )}
       </div>
 
-      <div className="h-20 w-full rounded-lg bg-white/[0.03] p-2">
+      <div className="h-24 w-full rounded-xl bg-white/[0.03] p-2 sm:h-20">
         <canvas ref={canvasRef} className="h-full w-full" />
       </div>
     </div>

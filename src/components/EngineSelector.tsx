@@ -33,33 +33,35 @@ interface Props {
 export function EngineSelector({ engine, onChange, preferSpeed, onToggleSpeed }: Props) {
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-4">
-        <div>
-          <h2 className="text-sm font-semibold text-neutral-200">Synthesis Engine</h2>
-          <p className="text-xs text-neutral-400">
-            OpenVoice is faster. Coqui is more expressive. Auto picks for you.
-          </p>
+      <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-sm font-semibold text-neutral-200">Synthesis Engine</h2>
+            <p className="mt-0.5 text-xs text-neutral-400 sm:mt-1">
+              OpenVoice is faster. Coqui is more expressive. Auto picks for you.
+            </p>
+          </div>
+          <label className="flex items-center gap-2.5 text-xs font-medium text-neutral-300">
+            <input
+              type="checkbox"
+              checked={preferSpeed}
+              onChange={onToggleSpeed}
+              className="h-5 w-5 rounded border-neutral-600 bg-neutral-800 text-sky-500 focus:ring-sky-500"
+            />
+            Prefer speed
+          </label>
         </div>
-        <label className="flex items-center gap-2 text-xs font-medium text-neutral-300">
-          <input
-            type="checkbox"
-            checked={preferSpeed}
-            onChange={onToggleSpeed}
-            className="h-4 w-4 rounded border-neutral-600 bg-neutral-800 text-sky-500 focus:ring-sky-500"
-          />
-          Prefer speed
-        </label>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3">
         {engines.map((item) => (
           <button
             key={item.value}
             onClick={() => onChange(item.value)}
-            className={`relative overflow-hidden rounded-xl border p-4 text-left transition-all ${
+            className={`relative overflow-hidden rounded-xl border p-4 text-left transition-all active:scale-[0.98] ${
               engine === item.value
                 ? "border-white/20 bg-white/10 shadow-lg shadow-black/20"
-                : "border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/10"
+                : "border-white/10 bg-white/5 active:border-white/20 active:bg-white/10"
             }`}
           >
             <div
@@ -68,9 +70,9 @@ export function EngineSelector({ engine, onChange, preferSpeed, onToggleSpeed }:
               }`}
             />
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold text-white">{item.label}</span>
+              <span className="text-base font-semibold text-white sm:text-sm">{item.label}</span>
               {engine === item.value && (
-                <span className="h-2 w-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)] sm:h-2 sm:w-2" />
               )}
             </div>
             <p className="mt-1 text-xs text-neutral-400">{item.subtitle}</p>
