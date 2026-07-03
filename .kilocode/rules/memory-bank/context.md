@@ -1,87 +1,54 @@
-# Active Context: Next.js Starter Template
+# Active Context: Voice Studio
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**App Status**: ✅ Ready
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+Voice Studio is a voice clone and voice generator web app built on Next.js 16 + React + Tailwind CSS. It lets users upload a voice sample (or record one), enter text, choose between OpenVoice or Coqui TTS engines (with auto-select), and generate synthesized audio with playback and waveform visualization.
 
 ## Recently Completed
 
-- [x] Base Next.js 16 setup with App Router
-- [x] TypeScript configuration with strict mode
-- [x] Tailwind CSS 4 integration
-- [x] ESLint configuration
-- [x] Memory bank documentation
-- [x] Recipe system for common features
+- [x] Voice Studio UI and core workflow
+- [x] Engine selection (Auto / OpenVoice / Coqui)
+- [x] Voice sample upload via drag-and-drop and media recorder
+- [x] Text input with character count
+- [x] `/api/synthesize` route generating deterministic demo WAV audio
+- [x] Audio player with waveform visualization and playback controls
+- [x] Generation history with recent outputs
+- [x] TypeScript and ESLint passing
+- [x] Next.js production build passing
 
 ## Current Structure
 
 | File/Directory | Purpose | Status |
 |----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
+| `src/app/page.tsx` | Voice Studio home page | ✅ Ready |
+| `src/app/layout.tsx` | Root layout | ✅ Updated |
+| `src/app/globals.css` | Global styles | ✅ Updated |
+| `src/app/api/synthesize/route.ts` | Synthesis endpoint (demo engine) | ✅ Ready |
+| `src/components/VoiceStudio.tsx` | Main feature orchestrator | ✅ Ready |
+| `src/components/EngineSelector.tsx` | Engine cards & toggle | ✅ Ready |
+| `src/components/VoiceUpload.tsx` | Upload + record + waveform | ✅ Ready |
+| `src/components/TextInput.tsx` | Text area | ✅ Ready |
+| `src/components/AudioPlayer.tsx` | Player + waveform | ✅ Ready |
+| `src/hooks/useAudioRecorder.ts` | Recording hook | ✅ Ready |
+| `src/lib/api.ts` | API client | ✅ Ready |
 | `.kilocode/` | AI context & recipes | ✅ Ready |
 
 ## Current Focus
 
-The template is ready. Next steps depend on user requirements:
+The app is functional as a front-end demo. To integrate real inference:
+- Replace the WAV generation logic in `src/app/api/synthesize/route.ts` with actual OpenVoice or Coqui model calls, or route to a Python backend.
+- Add persistence for generation history (database or localStorage).
+- Add voice model management and real-time transcription for sample validation.
 
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
+## Quick Start
 
-## Quick Start Guide
-
-### To add a new page:
-
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
-```
-
-### To add components:
-
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
-```
-
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
+- `bun dev` to run locally
+- `bun typecheck` and `bun lint` to validate
 
 ## Session History
 
 | Date | Changes |
 |------|---------|
-| Initial | Template created with base setup |
+| 2026-07-03 | Built Voice Studio: voice clone/generator UI with engine selection, sample upload, recording, synthesis, playback, and history |

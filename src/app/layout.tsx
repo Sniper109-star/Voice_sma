@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Next.js Template",
-  description: "A minimal Next.js starter template",
+  title: "Voice Studio",
+  description: "Voice clone and voice generator powered by OpenVoice and Coqui TTS",
 };
 
 export default function RootLayout({
